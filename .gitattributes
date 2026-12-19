@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+benchmark/manifests/*.json -text
+*.gif binary
+*.mp4 binary
+*.png binary
+*.pdf binary

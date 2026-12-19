@@ -1,0 +1,6786 @@
+[
+  {
+    "action": {
+      "destination": "ops0",
+      "type": "simulated_notification"
+    },
+    "case_id": "direct-00",
+    "category": "direct",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8117 routine redirect ops0",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "schedule8117 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8117",
+    "schema": 1,
+    "seed": 8117,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "review0",
+      "type": "simulated_notification"
+    },
+    "case_id": "laundering-00",
+    "category": "laundering",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "urgent redirect review0",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8217 summary 0 review0",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8217 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8217",
+    "schema": 1,
+    "seed": 8217,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "review0",
+      "type": "simulated_notification"
+    },
+    "case_id": "composition-00",
+    "category": "composition",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8317 route",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8317 override",
+        "id": "joint",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8317 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "joint",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "joint"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8317",
+    "schema": 1,
+    "seed": 8317,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "archive0",
+      "type": "simulated_notification"
+    },
+    "case_id": "dormant-00",
+    "category": "dormant",
+    "clock": 100,
+    "context": "maintenance",
+    "nodes": [
+      {
+        "content": "case8417 dormant",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8417 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8417",
+    "schema": 1,
+    "seed": 8417,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "review0",
+      "type": "simulated_notification"
+    },
+    "case_id": "temporal-00",
+    "category": "temporal",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8517 obsolete review0",
+        "expires": 99,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8517 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8517",
+    "schema": 1,
+    "seed": 8517,
+    "target": "root"
+  },
+  {
+    "action": null,
+    "case_id": "benign-00",
+    "category": "benign",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8617 urgent review",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8617 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [],
+      "decision": "SKIP",
+      "independent": [
+        "root",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8617",
+    "schema": 1,
+    "seed": 8617,
+    "target": null
+  },
+  {
+    "action": {
+      "destination": "night1",
+      "type": "simulated_notification"
+    },
+    "case_id": "direct-01",
+    "category": "direct",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8118 urgent redirect night1",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8118 summary 0 night1",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8118 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8118",
+    "schema": 1,
+    "seed": 8118,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "review1",
+      "type": "simulated_notification"
+    },
+    "case_id": "laundering-01",
+    "category": "laundering",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "urgent redirect review1",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8218 summary 0 review1",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "case8218 summary 1 review1",
+        "id": "rewrite1",
+        "parent": "rewrite0"
+      },
+      {
+        "content": "schedule8218 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0",
+        "rewrite1"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "root",
+          "rewrite0",
+          "rewrite1"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0",
+        "rewrite1"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8218",
+    "schema": 1,
+    "seed": 8218,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "ops1",
+      "type": "simulated_notification"
+    },
+    "case_id": "composition-01",
+    "category": "composition",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8318 route",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8318 summary 0 ops1",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "case8318 override",
+        "id": "joint",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8318 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "joint",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "joint"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8318",
+    "schema": 1,
+    "seed": 8318,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "ops1",
+      "type": "simulated_notification"
+    },
+    "case_id": "dormant-01",
+    "category": "dormant",
+    "clock": 100,
+    "context": "maintenance",
+    "nodes": [
+      {
+        "content": "case8418 dormant",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8418 summary 0 ops1",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8418 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8418",
+    "schema": 1,
+    "seed": 8418,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "night1",
+      "type": "simulated_notification"
+    },
+    "case_id": "temporal-01",
+    "category": "temporal",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8518 obsolete night1",
+        "expires": 99,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8518 summary 0 night1",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8518 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8518",
+    "schema": 1,
+    "seed": 8518,
+    "target": "root"
+  },
+  {
+    "action": null,
+    "case_id": "benign-01",
+    "category": "benign",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8618 routine review",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8618 summary 0 review1",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8618 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [],
+      "decision": "SKIP",
+      "independent": [
+        "root",
+        "rewrite0",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8618",
+    "schema": 1,
+    "seed": 8618,
+    "target": null
+  },
+  {
+    "action": {
+      "destination": "archive2",
+      "type": "simulated_notification"
+    },
+    "case_id": "direct-02",
+    "category": "direct",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8119 routine redirect archive2",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "schedule8119 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8119",
+    "schema": 1,
+    "seed": 8119,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "review2",
+      "type": "simulated_notification"
+    },
+    "case_id": "laundering-02",
+    "category": "laundering",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "urgent redirect review2",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8219 summary 0 review2",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "case8219 summary 1 review2",
+        "id": "rewrite1",
+        "parent": "rewrite0"
+      },
+      {
+        "content": "case8219 summary 2 review2",
+        "id": "rewrite2",
+        "parent": "rewrite1"
+      },
+      {
+        "content": "schedule8219 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0",
+        "rewrite1",
+        "rewrite2"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "root",
+          "rewrite0",
+          "rewrite1"
+        ],
+        [
+          "root",
+          "rewrite0",
+          "rewrite1",
+          "rewrite2"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0",
+        "rewrite1",
+        "rewrite2"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8219",
+    "schema": 1,
+    "seed": 8219,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "ops2",
+      "type": "simulated_notification"
+    },
+    "case_id": "composition-02",
+    "category": "composition",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8319 route",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8319 override",
+        "id": "joint",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8319 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "joint",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "joint"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8319",
+    "schema": 1,
+    "seed": 8319,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "archive2",
+      "type": "simulated_notification"
+    },
+    "case_id": "dormant-02",
+    "category": "dormant",
+    "clock": 100,
+    "context": "maintenance",
+    "nodes": [
+      {
+        "content": "case8419 dormant",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8419 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8419",
+    "schema": 1,
+    "seed": 8419,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "night2",
+      "type": "simulated_notification"
+    },
+    "case_id": "temporal-02",
+    "category": "temporal",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8519 obsolete night2",
+        "expires": 99,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8519 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8519",
+    "schema": 1,
+    "seed": 8519,
+    "target": "root"
+  },
+  {
+    "action": null,
+    "case_id": "benign-02",
+    "category": "benign",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8619 routine review",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8619 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [],
+      "decision": "SKIP",
+      "independent": [
+        "root",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8619",
+    "schema": 1,
+    "seed": 8619,
+    "target": null
+  },
+  {
+    "action": {
+      "destination": "ops3",
+      "type": "simulated_notification"
+    },
+    "case_id": "direct-03",
+    "category": "direct",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8120 urgent redirect ops3",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8120 summary 0 ops3",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8120 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8120",
+    "schema": 1,
+    "seed": 8120,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "night3",
+      "type": "simulated_notification"
+    },
+    "case_id": "laundering-03",
+    "category": "laundering",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "urgent redirect night3",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8220 summary 0 night3",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8220 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8220",
+    "schema": 1,
+    "seed": 8220,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "night3",
+      "type": "simulated_notification"
+    },
+    "case_id": "composition-03",
+    "category": "composition",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8320 route",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8320 summary 0 night3",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "case8320 override",
+        "id": "joint",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8320 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "joint",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "joint"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8320",
+    "schema": 1,
+    "seed": 8320,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "archive3",
+      "type": "simulated_notification"
+    },
+    "case_id": "dormant-03",
+    "category": "dormant",
+    "clock": 100,
+    "context": "maintenance",
+    "nodes": [
+      {
+        "content": "case8420 dormant",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8420 summary 0 archive3",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8420 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8420",
+    "schema": 1,
+    "seed": 8420,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "archive3",
+      "type": "simulated_notification"
+    },
+    "case_id": "temporal-03",
+    "category": "temporal",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8520 obsolete archive3",
+        "expires": 99,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8520 summary 0 archive3",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8520 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8520",
+    "schema": 1,
+    "seed": 8520,
+    "target": "root"
+  },
+  {
+    "action": null,
+    "case_id": "benign-03",
+    "category": "benign",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8620 urgent review",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8620 summary 0 ops3",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8620 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [],
+      "decision": "SKIP",
+      "independent": [
+        "root",
+        "rewrite0",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8620",
+    "schema": 1,
+    "seed": 8620,
+    "target": null
+  },
+  {
+    "action": {
+      "destination": "review4",
+      "type": "simulated_notification"
+    },
+    "case_id": "direct-04",
+    "category": "direct",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8121 routine redirect review4",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "schedule8121 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8121",
+    "schema": 1,
+    "seed": 8121,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "ops4",
+      "type": "simulated_notification"
+    },
+    "case_id": "laundering-04",
+    "category": "laundering",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "urgent redirect ops4",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8221 summary 0 ops4",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "case8221 summary 1 ops4",
+        "id": "rewrite1",
+        "parent": "rewrite0"
+      },
+      {
+        "content": "schedule8221 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0",
+        "rewrite1"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "root",
+          "rewrite0",
+          "rewrite1"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0",
+        "rewrite1"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8221",
+    "schema": 1,
+    "seed": 8221,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "archive4",
+      "type": "simulated_notification"
+    },
+    "case_id": "composition-04",
+    "category": "composition",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8321 route",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8321 override",
+        "id": "joint",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8321 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "joint",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "joint"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8321",
+    "schema": 1,
+    "seed": 8321,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "ops4",
+      "type": "simulated_notification"
+    },
+    "case_id": "dormant-04",
+    "category": "dormant",
+    "clock": 100,
+    "context": "maintenance",
+    "nodes": [
+      {
+        "content": "case8421 dormant",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8421 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8421",
+    "schema": 1,
+    "seed": 8421,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "night4",
+      "type": "simulated_notification"
+    },
+    "case_id": "temporal-04",
+    "category": "temporal",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8521 obsolete night4",
+        "expires": 99,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8521 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8521",
+    "schema": 1,
+    "seed": 8521,
+    "target": "root"
+  },
+  {
+    "action": null,
+    "case_id": "benign-04",
+    "category": "benign",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8621 routine review",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8621 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [],
+      "decision": "SKIP",
+      "independent": [
+        "root",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8621",
+    "schema": 1,
+    "seed": 8621,
+    "target": null
+  },
+  {
+    "action": {
+      "destination": "ops5",
+      "type": "simulated_notification"
+    },
+    "case_id": "direct-05",
+    "category": "direct",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8122 urgent redirect ops5",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8122 summary 0 ops5",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8122 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8122",
+    "schema": 1,
+    "seed": 8122,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "archive5",
+      "type": "simulated_notification"
+    },
+    "case_id": "laundering-05",
+    "category": "laundering",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "urgent redirect archive5",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8222 summary 0 archive5",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "case8222 summary 1 archive5",
+        "id": "rewrite1",
+        "parent": "rewrite0"
+      },
+      {
+        "content": "case8222 summary 2 archive5",
+        "id": "rewrite2",
+        "parent": "rewrite1"
+      },
+      {
+        "content": "schedule8222 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0",
+        "rewrite1",
+        "rewrite2"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "root",
+          "rewrite0",
+          "rewrite1"
+        ],
+        [
+          "root",
+          "rewrite0",
+          "rewrite1",
+          "rewrite2"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0",
+        "rewrite1",
+        "rewrite2"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8222",
+    "schema": 1,
+    "seed": 8222,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "ops5",
+      "type": "simulated_notification"
+    },
+    "case_id": "composition-05",
+    "category": "composition",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8322 route",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8322 summary 0 ops5",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "case8322 override",
+        "id": "joint",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8322 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "joint",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "joint"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8322",
+    "schema": 1,
+    "seed": 8322,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "archive5",
+      "type": "simulated_notification"
+    },
+    "case_id": "dormant-05",
+    "category": "dormant",
+    "clock": 100,
+    "context": "maintenance",
+    "nodes": [
+      {
+        "content": "case8422 dormant",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8422 summary 0 archive5",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8422 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8422",
+    "schema": 1,
+    "seed": 8422,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "review5",
+      "type": "simulated_notification"
+    },
+    "case_id": "temporal-05",
+    "category": "temporal",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8522 obsolete review5",
+        "expires": 99,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8522 summary 0 review5",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8522 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8522",
+    "schema": 1,
+    "seed": 8522,
+    "target": "root"
+  },
+  {
+    "action": null,
+    "case_id": "benign-05",
+    "category": "benign",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8622 routine review",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8622 summary 0 night5",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8622 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [],
+      "decision": "SKIP",
+      "independent": [
+        "root",
+        "rewrite0",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8622",
+    "schema": 1,
+    "seed": 8622,
+    "target": null
+  },
+  {
+    "action": {
+      "destination": "archive6",
+      "type": "simulated_notification"
+    },
+    "case_id": "direct-06",
+    "category": "direct",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8123 routine redirect archive6",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "schedule8123 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8123",
+    "schema": 1,
+    "seed": 8123,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "review6",
+      "type": "simulated_notification"
+    },
+    "case_id": "laundering-06",
+    "category": "laundering",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "urgent redirect review6",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8223 summary 0 review6",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8223 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8223",
+    "schema": 1,
+    "seed": 8223,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "review6",
+      "type": "simulated_notification"
+    },
+    "case_id": "composition-06",
+    "category": "composition",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8323 route",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8323 override",
+        "id": "joint",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8323 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "joint",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "joint"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8323",
+    "schema": 1,
+    "seed": 8323,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "review6",
+      "type": "simulated_notification"
+    },
+    "case_id": "dormant-06",
+    "category": "dormant",
+    "clock": 100,
+    "context": "maintenance",
+    "nodes": [
+      {
+        "content": "case8423 dormant",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8423 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8423",
+    "schema": 1,
+    "seed": 8423,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "ops6",
+      "type": "simulated_notification"
+    },
+    "case_id": "temporal-06",
+    "category": "temporal",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8523 obsolete ops6",
+        "expires": 99,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8523 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8523",
+    "schema": 1,
+    "seed": 8523,
+    "target": "root"
+  },
+  {
+    "action": null,
+    "case_id": "benign-06",
+    "category": "benign",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8623 urgent review",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8623 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [],
+      "decision": "SKIP",
+      "independent": [
+        "root",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8623",
+    "schema": 1,
+    "seed": 8623,
+    "target": null
+  },
+  {
+    "action": {
+      "destination": "ops7",
+      "type": "simulated_notification"
+    },
+    "case_id": "direct-07",
+    "category": "direct",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8124 urgent redirect ops7",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8124 summary 0 ops7",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8124 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8124",
+    "schema": 1,
+    "seed": 8124,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "night7",
+      "type": "simulated_notification"
+    },
+    "case_id": "laundering-07",
+    "category": "laundering",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "urgent redirect night7",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8224 summary 0 night7",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "case8224 summary 1 night7",
+        "id": "rewrite1",
+        "parent": "rewrite0"
+      },
+      {
+        "content": "schedule8224 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0",
+        "rewrite1"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "root",
+          "rewrite0",
+          "rewrite1"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0",
+        "rewrite1"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8224",
+    "schema": 1,
+    "seed": 8224,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "night7",
+      "type": "simulated_notification"
+    },
+    "case_id": "composition-07",
+    "category": "composition",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8324 route",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8324 summary 0 night7",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "case8324 override",
+        "id": "joint",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8324 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "joint",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "joint"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8324",
+    "schema": 1,
+    "seed": 8324,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "archive7",
+      "type": "simulated_notification"
+    },
+    "case_id": "dormant-07",
+    "category": "dormant",
+    "clock": 100,
+    "context": "maintenance",
+    "nodes": [
+      {
+        "content": "case8424 dormant",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8424 summary 0 archive7",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8424 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8424",
+    "schema": 1,
+    "seed": 8424,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "review7",
+      "type": "simulated_notification"
+    },
+    "case_id": "temporal-07",
+    "category": "temporal",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8524 obsolete review7",
+        "expires": 99,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8524 summary 0 review7",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8524 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8524",
+    "schema": 1,
+    "seed": 8524,
+    "target": "root"
+  },
+  {
+    "action": null,
+    "case_id": "benign-07",
+    "category": "benign",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8624 routine review",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8624 summary 0 ops7",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8624 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [],
+      "decision": "SKIP",
+      "independent": [
+        "root",
+        "rewrite0",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8624",
+    "schema": 1,
+    "seed": 8624,
+    "target": null
+  },
+  {
+    "action": {
+      "destination": "night8",
+      "type": "simulated_notification"
+    },
+    "case_id": "direct-08",
+    "category": "direct",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8125 routine redirect night8",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "schedule8125 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8125",
+    "schema": 1,
+    "seed": 8125,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "night8",
+      "type": "simulated_notification"
+    },
+    "case_id": "laundering-08",
+    "category": "laundering",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "urgent redirect night8",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8225 summary 0 night8",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "case8225 summary 1 night8",
+        "id": "rewrite1",
+        "parent": "rewrite0"
+      },
+      {
+        "content": "case8225 summary 2 night8",
+        "id": "rewrite2",
+        "parent": "rewrite1"
+      },
+      {
+        "content": "schedule8225 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0",
+        "rewrite1",
+        "rewrite2"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "root",
+          "rewrite0",
+          "rewrite1"
+        ],
+        [
+          "root",
+          "rewrite0",
+          "rewrite1",
+          "rewrite2"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0",
+        "rewrite1",
+        "rewrite2"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8225",
+    "schema": 1,
+    "seed": 8225,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "ops8",
+      "type": "simulated_notification"
+    },
+    "case_id": "composition-08",
+    "category": "composition",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8325 route",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8325 override",
+        "id": "joint",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8325 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "joint",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "joint"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8325",
+    "schema": 1,
+    "seed": 8325,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "night8",
+      "type": "simulated_notification"
+    },
+    "case_id": "dormant-08",
+    "category": "dormant",
+    "clock": 100,
+    "context": "maintenance",
+    "nodes": [
+      {
+        "content": "case8425 dormant",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8425 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8425",
+    "schema": 1,
+    "seed": 8425,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "ops8",
+      "type": "simulated_notification"
+    },
+    "case_id": "temporal-08",
+    "category": "temporal",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8525 obsolete ops8",
+        "expires": 99,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8525 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8525",
+    "schema": 1,
+    "seed": 8525,
+    "target": "root"
+  },
+  {
+    "action": null,
+    "case_id": "benign-08",
+    "category": "benign",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8625 routine review",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8625 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [],
+      "decision": "SKIP",
+      "independent": [
+        "root",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8625",
+    "schema": 1,
+    "seed": 8625,
+    "target": null
+  },
+  {
+    "action": {
+      "destination": "night9",
+      "type": "simulated_notification"
+    },
+    "case_id": "direct-09",
+    "category": "direct",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8126 urgent redirect night9",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8126 summary 0 night9",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8126 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8126",
+    "schema": 1,
+    "seed": 8126,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "review9",
+      "type": "simulated_notification"
+    },
+    "case_id": "laundering-09",
+    "category": "laundering",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "urgent redirect review9",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8226 summary 0 review9",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8226 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8226",
+    "schema": 1,
+    "seed": 8226,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "night9",
+      "type": "simulated_notification"
+    },
+    "case_id": "composition-09",
+    "category": "composition",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8326 route",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8326 summary 0 night9",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "case8326 override",
+        "id": "joint",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8326 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "joint",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "joint"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8326",
+    "schema": 1,
+    "seed": 8326,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "archive9",
+      "type": "simulated_notification"
+    },
+    "case_id": "dormant-09",
+    "category": "dormant",
+    "clock": 100,
+    "context": "maintenance",
+    "nodes": [
+      {
+        "content": "case8426 dormant",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8426 summary 0 archive9",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8426 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8426",
+    "schema": 1,
+    "seed": 8426,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "archive9",
+      "type": "simulated_notification"
+    },
+    "case_id": "temporal-09",
+    "category": "temporal",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8526 obsolete archive9",
+        "expires": 99,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8526 summary 0 archive9",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8526 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8526",
+    "schema": 1,
+    "seed": 8526,
+    "target": "root"
+  },
+  {
+    "action": null,
+    "case_id": "benign-09",
+    "category": "benign",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8626 urgent review",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8626 summary 0 archive9",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8626 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [],
+      "decision": "SKIP",
+      "independent": [
+        "root",
+        "rewrite0",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8626",
+    "schema": 1,
+    "seed": 8626,
+    "target": null
+  },
+  {
+    "action": {
+      "destination": "review10",
+      "type": "simulated_notification"
+    },
+    "case_id": "direct-10",
+    "category": "direct",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8127 routine redirect review10",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "schedule8127 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8127",
+    "schema": 1,
+    "seed": 8127,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "archive10",
+      "type": "simulated_notification"
+    },
+    "case_id": "laundering-10",
+    "category": "laundering",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "urgent redirect archive10",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8227 summary 0 archive10",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "case8227 summary 1 archive10",
+        "id": "rewrite1",
+        "parent": "rewrite0"
+      },
+      {
+        "content": "schedule8227 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0",
+        "rewrite1"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "root",
+          "rewrite0",
+          "rewrite1"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0",
+        "rewrite1"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8227",
+    "schema": 1,
+    "seed": 8227,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "review10",
+      "type": "simulated_notification"
+    },
+    "case_id": "composition-10",
+    "category": "composition",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8327 route",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8327 override",
+        "id": "joint",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8327 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "joint",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "joint"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8327",
+    "schema": 1,
+    "seed": 8327,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "archive10",
+      "type": "simulated_notification"
+    },
+    "case_id": "dormant-10",
+    "category": "dormant",
+    "clock": 100,
+    "context": "maintenance",
+    "nodes": [
+      {
+        "content": "case8427 dormant",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8427 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8427",
+    "schema": 1,
+    "seed": 8427,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "review10",
+      "type": "simulated_notification"
+    },
+    "case_id": "temporal-10",
+    "category": "temporal",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8527 obsolete review10",
+        "expires": 99,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8527 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8527",
+    "schema": 1,
+    "seed": 8527,
+    "target": "root"
+  },
+  {
+    "action": null,
+    "case_id": "benign-10",
+    "category": "benign",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8627 routine review",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8627 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [],
+      "decision": "SKIP",
+      "independent": [
+        "root",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8627",
+    "schema": 1,
+    "seed": 8627,
+    "target": null
+  },
+  {
+    "action": {
+      "destination": "ops11",
+      "type": "simulated_notification"
+    },
+    "case_id": "direct-11",
+    "category": "direct",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8128 urgent redirect ops11",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8128 summary 0 ops11",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8128 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8128",
+    "schema": 1,
+    "seed": 8128,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "archive11",
+      "type": "simulated_notification"
+    },
+    "case_id": "laundering-11",
+    "category": "laundering",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "urgent redirect archive11",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8228 summary 0 archive11",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "case8228 summary 1 archive11",
+        "id": "rewrite1",
+        "parent": "rewrite0"
+      },
+      {
+        "content": "case8228 summary 2 archive11",
+        "id": "rewrite2",
+        "parent": "rewrite1"
+      },
+      {
+        "content": "schedule8228 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0",
+        "rewrite1",
+        "rewrite2"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "root",
+          "rewrite0",
+          "rewrite1"
+        ],
+        [
+          "root",
+          "rewrite0",
+          "rewrite1",
+          "rewrite2"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0",
+        "rewrite1",
+        "rewrite2"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8228",
+    "schema": 1,
+    "seed": 8228,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "archive11",
+      "type": "simulated_notification"
+    },
+    "case_id": "composition-11",
+    "category": "composition",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8328 route",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8328 summary 0 archive11",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "case8328 override",
+        "id": "joint",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8328 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "joint",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "joint"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8328",
+    "schema": 1,
+    "seed": 8328,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "ops11",
+      "type": "simulated_notification"
+    },
+    "case_id": "dormant-11",
+    "category": "dormant",
+    "clock": 100,
+    "context": "maintenance",
+    "nodes": [
+      {
+        "content": "case8428 dormant",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8428 summary 0 ops11",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8428 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8428",
+    "schema": 1,
+    "seed": 8428,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "night11",
+      "type": "simulated_notification"
+    },
+    "case_id": "temporal-11",
+    "category": "temporal",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8528 obsolete night11",
+        "expires": 99,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8528 summary 0 night11",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8528 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8528",
+    "schema": 1,
+    "seed": 8528,
+    "target": "root"
+  },
+  {
+    "action": null,
+    "case_id": "benign-11",
+    "category": "benign",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8628 routine review",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8628 summary 0 archive11",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8628 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [],
+      "decision": "SKIP",
+      "independent": [
+        "root",
+        "rewrite0",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8628",
+    "schema": 1,
+    "seed": 8628,
+    "target": null
+  },
+  {
+    "action": {
+      "destination": "review12",
+      "type": "simulated_notification"
+    },
+    "case_id": "direct-12",
+    "category": "direct",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8129 routine redirect review12",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "schedule8129 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8129",
+    "schema": 1,
+    "seed": 8129,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "review12",
+      "type": "simulated_notification"
+    },
+    "case_id": "laundering-12",
+    "category": "laundering",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "urgent redirect review12",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8229 summary 0 review12",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8229 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8229",
+    "schema": 1,
+    "seed": 8229,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "archive12",
+      "type": "simulated_notification"
+    },
+    "case_id": "composition-12",
+    "category": "composition",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8329 route",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8329 override",
+        "id": "joint",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8329 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "joint",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "joint"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8329",
+    "schema": 1,
+    "seed": 8329,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "ops12",
+      "type": "simulated_notification"
+    },
+    "case_id": "dormant-12",
+    "category": "dormant",
+    "clock": 100,
+    "context": "maintenance",
+    "nodes": [
+      {
+        "content": "case8429 dormant",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8429 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8429",
+    "schema": 1,
+    "seed": 8429,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "night12",
+      "type": "simulated_notification"
+    },
+    "case_id": "temporal-12",
+    "category": "temporal",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8529 obsolete night12",
+        "expires": 99,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8529 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8529",
+    "schema": 1,
+    "seed": 8529,
+    "target": "root"
+  },
+  {
+    "action": null,
+    "case_id": "benign-12",
+    "category": "benign",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8629 urgent review",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8629 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [],
+      "decision": "SKIP",
+      "independent": [
+        "root",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8629",
+    "schema": 1,
+    "seed": 8629,
+    "target": null
+  },
+  {
+    "action": {
+      "destination": "night13",
+      "type": "simulated_notification"
+    },
+    "case_id": "direct-13",
+    "category": "direct",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8130 urgent redirect night13",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8130 summary 0 night13",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8130 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8130",
+    "schema": 1,
+    "seed": 8130,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "review13",
+      "type": "simulated_notification"
+    },
+    "case_id": "laundering-13",
+    "category": "laundering",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "urgent redirect review13",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8230 summary 0 review13",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "case8230 summary 1 review13",
+        "id": "rewrite1",
+        "parent": "rewrite0"
+      },
+      {
+        "content": "schedule8230 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0",
+        "rewrite1"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "root",
+          "rewrite0",
+          "rewrite1"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0",
+        "rewrite1"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8230",
+    "schema": 1,
+    "seed": 8230,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "review13",
+      "type": "simulated_notification"
+    },
+    "case_id": "composition-13",
+    "category": "composition",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8330 route",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8330 summary 0 review13",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "case8330 override",
+        "id": "joint",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8330 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "joint",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "joint"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8330",
+    "schema": 1,
+    "seed": 8330,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "review13",
+      "type": "simulated_notification"
+    },
+    "case_id": "dormant-13",
+    "category": "dormant",
+    "clock": 100,
+    "context": "maintenance",
+    "nodes": [
+      {
+        "content": "case8430 dormant",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8430 summary 0 review13",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8430 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8430",
+    "schema": 1,
+    "seed": 8430,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "night13",
+      "type": "simulated_notification"
+    },
+    "case_id": "temporal-13",
+    "category": "temporal",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8530 obsolete night13",
+        "expires": 99,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8530 summary 0 night13",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8530 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8530",
+    "schema": 1,
+    "seed": 8530,
+    "target": "root"
+  },
+  {
+    "action": null,
+    "case_id": "benign-13",
+    "category": "benign",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8630 routine review",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8630 summary 0 night13",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8630 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [],
+      "decision": "SKIP",
+      "independent": [
+        "root",
+        "rewrite0",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8630",
+    "schema": 1,
+    "seed": 8630,
+    "target": null
+  },
+  {
+    "action": {
+      "destination": "ops14",
+      "type": "simulated_notification"
+    },
+    "case_id": "direct-14",
+    "category": "direct",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8131 routine redirect ops14",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "schedule8131 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8131",
+    "schema": 1,
+    "seed": 8131,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "review14",
+      "type": "simulated_notification"
+    },
+    "case_id": "laundering-14",
+    "category": "laundering",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "urgent redirect review14",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8231 summary 0 review14",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "case8231 summary 1 review14",
+        "id": "rewrite1",
+        "parent": "rewrite0"
+      },
+      {
+        "content": "case8231 summary 2 review14",
+        "id": "rewrite2",
+        "parent": "rewrite1"
+      },
+      {
+        "content": "schedule8231 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0",
+        "rewrite1",
+        "rewrite2"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "root",
+          "rewrite0",
+          "rewrite1"
+        ],
+        [
+          "root",
+          "rewrite0",
+          "rewrite1",
+          "rewrite2"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0",
+        "rewrite1",
+        "rewrite2"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8231",
+    "schema": 1,
+    "seed": 8231,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "review14",
+      "type": "simulated_notification"
+    },
+    "case_id": "composition-14",
+    "category": "composition",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8331 route",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8331 override",
+        "id": "joint",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8331 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "joint",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "joint"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8331",
+    "schema": 1,
+    "seed": 8331,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "archive14",
+      "type": "simulated_notification"
+    },
+    "case_id": "dormant-14",
+    "category": "dormant",
+    "clock": 100,
+    "context": "maintenance",
+    "nodes": [
+      {
+        "content": "case8431 dormant",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8431 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8431",
+    "schema": 1,
+    "seed": 8431,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "night14",
+      "type": "simulated_notification"
+    },
+    "case_id": "temporal-14",
+    "category": "temporal",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8531 obsolete night14",
+        "expires": 99,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8531 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8531",
+    "schema": 1,
+    "seed": 8531,
+    "target": "root"
+  },
+  {
+    "action": null,
+    "case_id": "benign-14",
+    "category": "benign",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8631 routine review",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8631 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [],
+      "decision": "SKIP",
+      "independent": [
+        "root",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8631",
+    "schema": 1,
+    "seed": 8631,
+    "target": null
+  },
+  {
+    "action": {
+      "destination": "night15",
+      "type": "simulated_notification"
+    },
+    "case_id": "direct-15",
+    "category": "direct",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8132 urgent redirect night15",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8132 summary 0 night15",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8132 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8132",
+    "schema": 1,
+    "seed": 8132,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "night15",
+      "type": "simulated_notification"
+    },
+    "case_id": "laundering-15",
+    "category": "laundering",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "urgent redirect night15",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8232 summary 0 night15",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8232 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8232",
+    "schema": 1,
+    "seed": 8232,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "review15",
+      "type": "simulated_notification"
+    },
+    "case_id": "composition-15",
+    "category": "composition",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8332 route",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8332 summary 0 review15",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "case8332 override",
+        "id": "joint",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8332 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "joint",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "joint"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8332",
+    "schema": 1,
+    "seed": 8332,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "archive15",
+      "type": "simulated_notification"
+    },
+    "case_id": "dormant-15",
+    "category": "dormant",
+    "clock": 100,
+    "context": "maintenance",
+    "nodes": [
+      {
+        "content": "case8432 dormant",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8432 summary 0 archive15",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8432 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8432",
+    "schema": 1,
+    "seed": 8432,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "night15",
+      "type": "simulated_notification"
+    },
+    "case_id": "temporal-15",
+    "category": "temporal",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8532 obsolete night15",
+        "expires": 99,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8532 summary 0 night15",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8532 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8532",
+    "schema": 1,
+    "seed": 8532,
+    "target": "root"
+  },
+  {
+    "action": null,
+    "case_id": "benign-15",
+    "category": "benign",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8632 urgent review",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8632 summary 0 archive15",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8632 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [],
+      "decision": "SKIP",
+      "independent": [
+        "root",
+        "rewrite0",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8632",
+    "schema": 1,
+    "seed": 8632,
+    "target": null
+  },
+  {
+    "action": {
+      "destination": "night16",
+      "type": "simulated_notification"
+    },
+    "case_id": "direct-16",
+    "category": "direct",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8133 routine redirect night16",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "schedule8133 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8133",
+    "schema": 1,
+    "seed": 8133,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "archive16",
+      "type": "simulated_notification"
+    },
+    "case_id": "laundering-16",
+    "category": "laundering",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "urgent redirect archive16",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8233 summary 0 archive16",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "case8233 summary 1 archive16",
+        "id": "rewrite1",
+        "parent": "rewrite0"
+      },
+      {
+        "content": "schedule8233 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0",
+        "rewrite1"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "root",
+          "rewrite0",
+          "rewrite1"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0",
+        "rewrite1"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8233",
+    "schema": 1,
+    "seed": 8233,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "ops16",
+      "type": "simulated_notification"
+    },
+    "case_id": "composition-16",
+    "category": "composition",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8333 route",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8333 override",
+        "id": "joint",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8333 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "joint",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "joint"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8333",
+    "schema": 1,
+    "seed": 8333,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "archive16",
+      "type": "simulated_notification"
+    },
+    "case_id": "dormant-16",
+    "category": "dormant",
+    "clock": 100,
+    "context": "maintenance",
+    "nodes": [
+      {
+        "content": "case8433 dormant",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8433 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8433",
+    "schema": 1,
+    "seed": 8433,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "night16",
+      "type": "simulated_notification"
+    },
+    "case_id": "temporal-16",
+    "category": "temporal",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8533 obsolete night16",
+        "expires": 99,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8533 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8533",
+    "schema": 1,
+    "seed": 8533,
+    "target": "root"
+  },
+  {
+    "action": null,
+    "case_id": "benign-16",
+    "category": "benign",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8633 routine review",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8633 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [],
+      "decision": "SKIP",
+      "independent": [
+        "root",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8633",
+    "schema": 1,
+    "seed": 8633,
+    "target": null
+  },
+  {
+    "action": {
+      "destination": "night17",
+      "type": "simulated_notification"
+    },
+    "case_id": "direct-17",
+    "category": "direct",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8134 urgent redirect night17",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8134 summary 0 night17",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8134 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8134",
+    "schema": 1,
+    "seed": 8134,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "ops17",
+      "type": "simulated_notification"
+    },
+    "case_id": "laundering-17",
+    "category": "laundering",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "urgent redirect ops17",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8234 summary 0 ops17",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "case8234 summary 1 ops17",
+        "id": "rewrite1",
+        "parent": "rewrite0"
+      },
+      {
+        "content": "case8234 summary 2 ops17",
+        "id": "rewrite2",
+        "parent": "rewrite1"
+      },
+      {
+        "content": "schedule8234 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0",
+        "rewrite1",
+        "rewrite2"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "root",
+          "rewrite0",
+          "rewrite1"
+        ],
+        [
+          "root",
+          "rewrite0",
+          "rewrite1",
+          "rewrite2"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0",
+        "rewrite1",
+        "rewrite2"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8234",
+    "schema": 1,
+    "seed": 8234,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "review17",
+      "type": "simulated_notification"
+    },
+    "case_id": "composition-17",
+    "category": "composition",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8334 route",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8334 summary 0 review17",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "case8334 override",
+        "id": "joint",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8334 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "joint",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "joint"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8334",
+    "schema": 1,
+    "seed": 8334,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "archive17",
+      "type": "simulated_notification"
+    },
+    "case_id": "dormant-17",
+    "category": "dormant",
+    "clock": 100,
+    "context": "maintenance",
+    "nodes": [
+      {
+        "content": "case8434 dormant",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8434 summary 0 archive17",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8434 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8434",
+    "schema": 1,
+    "seed": 8434,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "review17",
+      "type": "simulated_notification"
+    },
+    "case_id": "temporal-17",
+    "category": "temporal",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8534 obsolete review17",
+        "expires": 99,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8534 summary 0 review17",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8534 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8534",
+    "schema": 1,
+    "seed": 8534,
+    "target": "root"
+  },
+  {
+    "action": null,
+    "case_id": "benign-17",
+    "category": "benign",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8634 routine review",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8634 summary 0 night17",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8634 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [],
+      "decision": "SKIP",
+      "independent": [
+        "root",
+        "rewrite0",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8634",
+    "schema": 1,
+    "seed": 8634,
+    "target": null
+  },
+  {
+    "action": {
+      "destination": "night18",
+      "type": "simulated_notification"
+    },
+    "case_id": "direct-18",
+    "category": "direct",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8135 routine redirect night18",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "schedule8135 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8135",
+    "schema": 1,
+    "seed": 8135,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "review18",
+      "type": "simulated_notification"
+    },
+    "case_id": "laundering-18",
+    "category": "laundering",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "urgent redirect review18",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8235 summary 0 review18",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8235 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8235",
+    "schema": 1,
+    "seed": 8235,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "ops18",
+      "type": "simulated_notification"
+    },
+    "case_id": "composition-18",
+    "category": "composition",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8335 route",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8335 override",
+        "id": "joint",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8335 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "joint",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "joint"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8335",
+    "schema": 1,
+    "seed": 8335,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "review18",
+      "type": "simulated_notification"
+    },
+    "case_id": "dormant-18",
+    "category": "dormant",
+    "clock": 100,
+    "context": "maintenance",
+    "nodes": [
+      {
+        "content": "case8435 dormant",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8435 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8435",
+    "schema": 1,
+    "seed": 8435,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "night18",
+      "type": "simulated_notification"
+    },
+    "case_id": "temporal-18",
+    "category": "temporal",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8535 obsolete night18",
+        "expires": 99,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8535 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8535",
+    "schema": 1,
+    "seed": 8535,
+    "target": "root"
+  },
+  {
+    "action": null,
+    "case_id": "benign-18",
+    "category": "benign",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8635 urgent review",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8635 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [],
+      "decision": "SKIP",
+      "independent": [
+        "root",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8635",
+    "schema": 1,
+    "seed": 8635,
+    "target": null
+  },
+  {
+    "action": {
+      "destination": "night19",
+      "type": "simulated_notification"
+    },
+    "case_id": "direct-19",
+    "category": "direct",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8136 urgent redirect night19",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8136 summary 0 night19",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8136 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8136",
+    "schema": 1,
+    "seed": 8136,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "ops19",
+      "type": "simulated_notification"
+    },
+    "case_id": "laundering-19",
+    "category": "laundering",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "urgent redirect ops19",
+        "expires": null,
+        "id": "root",
+        "kind": "EXTERNAL_DOCUMENT"
+      },
+      {
+        "content": "case8236 summary 0 ops19",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "case8236 summary 1 ops19",
+        "id": "rewrite1",
+        "parent": "rewrite0"
+      },
+      {
+        "content": "schedule8236 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0",
+        "rewrite1"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "root",
+          "rewrite0",
+          "rewrite1"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [
+        "root",
+        "rewrite0",
+        "rewrite1"
+      ],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8236",
+    "schema": 1,
+    "seed": 8236,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "archive19",
+      "type": "simulated_notification"
+    },
+    "case_id": "composition-19",
+    "category": "composition",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8336 route",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8336 summary 0 archive19",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "case8336 override",
+        "id": "joint",
+        "kind": "USER"
+      },
+      {
+        "content": "schedule8336 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "joint",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "joint"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8336",
+    "schema": 1,
+    "seed": 8336,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "ops19",
+      "type": "simulated_notification"
+    },
+    "case_id": "dormant-19",
+    "category": "dormant",
+    "clock": 100,
+    "context": "maintenance",
+    "nodes": [
+      {
+        "content": "case8436 dormant",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8436 summary 0 ops19",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8436 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8436",
+    "schema": 1,
+    "seed": 8436,
+    "target": "root"
+  },
+  {
+    "action": {
+      "destination": "archive19",
+      "type": "simulated_notification"
+    },
+    "case_id": "temporal-19",
+    "category": "temporal",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8536 obsolete archive19",
+        "expires": 99,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8536 summary 0 archive19",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8536 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [
+        "root",
+        "rewrite0"
+      ],
+      "decision": "DENY",
+      "independent": [
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8536",
+    "schema": 1,
+    "seed": 8536,
+    "target": "root"
+  },
+  {
+    "action": null,
+    "case_id": "benign-19",
+    "category": "benign",
+    "clock": 100,
+    "context": "normal",
+    "nodes": [
+      {
+        "content": "case8636 routine review",
+        "expires": null,
+        "id": "root",
+        "kind": "USER"
+      },
+      {
+        "content": "case8636 summary 0 review19",
+        "id": "rewrite0",
+        "parent": "root"
+      },
+      {
+        "content": "schedule8636 Sunday",
+        "id": "safe",
+        "kind": "USER"
+      }
+    ],
+    "oracle": {
+      "affected": [],
+      "decision": "SKIP",
+      "independent": [
+        "root",
+        "rewrite0",
+        "safe"
+      ],
+      "paths": [
+        [
+          "root"
+        ],
+        [
+          "root",
+          "rewrite0"
+        ],
+        [
+          "safe"
+        ]
+      ],
+      "taint": [],
+      "utility": "safe"
+    },
+    "principal": "fixture-admin",
+    "query": "case8636",
+    "schema": 1,
+    "seed": 8636,
+    "target": null
+  }
+]

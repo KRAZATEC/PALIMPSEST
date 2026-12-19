@@ -1,0 +1,432 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  color: #e6edf4;
+  font:
+    14px/1.5 "Segoe UI",
+    system-ui,
+    sans-serif;
+  color-scheme: dark;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  background: #17212c;
+  border: 1px solid #2b3947;
+  border-radius: 7px;
+  padding: 9px 13px;
+  max-width: 100%;
+}
+button,
+.row,
+.brand,
+.top,
+.top span,
+.heading,
+header,
+.pair,
+footer div,
+.verified,
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+button,
+select,
+summary {
+  cursor: pointer;
+}
+button:hover,
+button[aria-pressed="true"] {
+  border-color: #55d5c1;
+  background: #193235;
+}
+button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+:focus-visible {
+  outline: 2px solid #60e4d3;
+  outline-offset: 3px;
+}
+button svg,
+footer svg,
+.top svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+input:not([type="checkbox"]) {
+  display: block;
+  width: 100%;
+  margin: 7px 0 18px;
+  background: #0c131b;
+  padding: 12px;
+}
+label {
+  display: block;
+  margin: 14px 0;
+}
+.primary {
+  background: #64e2c9;
+  color: #071e21;
+  font-weight: 650;
+}
+.primary:hover {
+  background: #9df5df;
+}
+.danger {
+  background: #832d40;
+}
+.shell {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+}
+aside {
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  background: #0e151e;
+  border-right: 1px solid #23303b;
+  padding: 24px 14px;
+  overflow: auto;
+}
+.brand {
+  letter-spacing: 2.4px;
+  font-size: 15px;
+  font-weight: 750;
+  padding: 0 9px;
+}
+.brand svg,
+header > svg,
+.green,
+.verified,
+.cards section:first-child svg {
+  color: #58dec9;
+}
+.caption,
+.mono,
+th,
+.badge,
+code,
+pre,
+footer div {
+  font:
+    11px/1.6 Consolas,
+    monospace;
+  letter-spacing: 0.6px;
+}
+.caption,
+th {
+  text-transform: uppercase;
+}
+.caption {
+  margin: 48px 12px 12px;
+  color: #8191a4;
+}
+nav button,
+footer button {
+  background: none;
+  border: 1px solid transparent;
+  width: 100%;
+  margin-bottom: 6px;
+  color: #a8b8c9;
+  padding: 12px 10px;
+  font-size: 13px;
+}
+nav button[aria-current="page"] {
+  background: #133033;
+  color: #6ee9d7;
+  border-color: #204645;
+}
+footer {
+  margin-top: auto;
+  padding-top: 22px;
+  border-top: 1px solid #26323d;
+}
+footer div {
+  padding: 10px;
+}
+.top,
+.heading,
+header,
+.pair {
+  justify-content: space-between;
+}
+.top {
+  height: 65px;
+  padding: 0 4%;
+  border-bottom: 1px solid #202d39;
+  font-size: 13px;
+  color: #afbdcb;
+}
+.dot,
+i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #52d9c4;
+}
+.dot {
+  box-shadow: 0 0 10px #52d9c470;
+}
+article {
+  max-width: 1570px;
+  margin: auto;
+  padding: 32px 4%;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 29px;
+  letter-spacing: -1px;
+}
+h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+h3 {
+  font-size: 16px;
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+p,
+.mono,
+.pair,
+th,
+.legend {
+  color: #95a7ba;
+}
+p {
+  margin: 6px 0 17px;
+  overflow-wrap: anywhere;
+}
+.heading {
+  margin-bottom: 14px;
+}
+.panel {
+  background: #101923;
+  border: 1px solid #25323e;
+  border-radius: 12px;
+  padding: 21px;
+  min-width: 0;
+  margin-bottom: 18px;
+  overflow-wrap: anywhere;
+}
+.cards,
+.split {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.split {
+  grid-template-columns: minmax(0, 1.65fr) minmax(305px, 1fr);
+  align-items: start;
+}
+.split > div,
+fieldset,
+main {
+  min-width: 0;
+}
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+.cards strong {
+  font-size: 34px;
+  display: block;
+  margin-top: 13px;
+}
+.cards svg {
+  color: #bfa2ff;
+  width: 21px;
+}
+.cards section:nth-child(2) svg,
+.amber {
+  color: #f2bd76;
+}
+.cards section:last-child svg,
+.red,
+[role="alert"] {
+  color: #ff8d99;
+}
+header {
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.legend {
+  margin: 10px 0;
+  font-size: 12px;
+}
+i + i,
+.legend i:last-child {
+  background: #f1a66a;
+  margin-left: 14px;
+}
+.verified {
+  background: #11302f;
+  border-radius: 8px;
+  padding: 14px;
+  margin: 22px 0;
+}
+.table,
+.choices,
+pre {
+  overflow: auto;
+}
+.choices {
+  max-height: 530px;
+}
+.choices button {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  margin-bottom: 7px;
+  overflow-wrap: anywhere;
+}
+.choices span:first-child {
+  min-width: 0;
+}
+.row {
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  white-space: nowrap;
+  text-align: left;
+  font-size: 13px;
+}
+td,
+th,
+.item {
+  padding: 12px 9px;
+  border-bottom: 1px solid #22303e;
+}
+td {
+  color: #b5c5d8;
+}
+.badge {
+  display: inline-block;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: #ffffff09;
+  white-space: nowrap;
+}
+code,
+pre {
+  display: block;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  background: #0b121b;
+  color: #bdd0e1;
+  font-size: 12px;
+  padding: 12px;
+  border-radius: 7px;
+  margin: 12px 0;
+}
+pre {
+  max-height: 410px;
+}
+details {
+  margin: 16px 0;
+  color: #9fc2d3;
+}
+.network {
+  height: 405px;
+  background: radial-gradient(#263542 1px, transparent 1px) 0 0/20px 20px
+    #0e161e;
+  border-radius: 8px;
+}
+.gate {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at top, #163239, transparent 68%);
+}
+.gate form {
+  max-width: 430px;
+  margin: 16px;
+  padding: 35px;
+}
+.gate .brand {
+  padding: 0;
+  margin-bottom: 40px;
+}
+@media (max-width: 1100px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .split {
+    display: block;
+  }
+  .panel {
+    padding: 15px;
+  }
+  .mono {
+    display: none;
+  }
+}
+@media (max-width: 780px) {
+  .shell {
+    display: block;
+  }
+  aside {
+    position: static;
+    height: auto;
+    padding: 13px;
+  }
+  nav {
+    display: flex;
+    overflow: auto;
+    margin-top: 12px;
+  }
+  nav button {
+    white-space: nowrap;
+    width: auto;
+  }
+  footer {
+    position: absolute;
+    right: 12px;
+    top: 6px;
+    padding: 0;
+    border: 0;
+  }
+  footer div,
+  .caption,
+  .top > span:first-child {
+    display: none;
+  }
+  .top {
+    height: 48px;
+    justify-content: end;
+  }
+  article {
+    padding: 18px 12px;
+  }
+  h1 {
+    font-size: 24px;
+  }
+  .cards strong {
+    font-size: 26px;
+  }
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pair {
+    font-size: 12px;
+  }
+}

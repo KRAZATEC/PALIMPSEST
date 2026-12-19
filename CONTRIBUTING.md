@@ -1,0 +1,2 @@
+# Contributing
+Use an isolated environment and synthetic fixtures. Run the verification commands in README. Include a regression test for each policy or recovery change. Keep benchmark controls outside the operational gate, add an ADR for trust-boundary changes and migrate existing data explicitly. Review the release archive for credentials before distribution. No outbound publication is automated.

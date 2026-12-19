@@ -1,0 +1,6 @@
+# Security boundary
+Use synthetic data on loopback under a private OS account. Restrict the workspace, especially PAL_HOME/vault, using owner-only filesystem permissions. The signing key is a raw local Ed25519 key. Snapshot and key independence is logical and depends on OS access control. Anyone with control of the entire folder can roll back both. SQLite and exports are unencrypted. FTS content is checkpointed. Corruption of internal FTS index pages may still cause search omissions or failures. The service does not guarantee availability.
+
+A checkpoint is atomically replaced before the SQLite commit. If the process crashes in that interval, the mismatch locks out service until an operator obtains a matching trusted snapshot. A compromised administrator, clock, host, tool bypass or undeclared external context is outside scope. Never expose the service on a network. Resource limits are local guardrails and do not provide denial-of-service resistance.
+
+Report vulnerabilities privately to the repository owner using a private advisory where enabled. Supply the version, affected component, sanitized reproduction and observed impact. Never share tokens, vault files, full logs, private memories or the database. No public disclosure channel has been configured here.

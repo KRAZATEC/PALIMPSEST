@@ -1,0 +1,2 @@
+# Threat model
+Assume untrusted claims, misleading rewrites, stale snapshots and direct modification of database rows. Trust the host, workspace owner, service code, clock, signing directory and operator attribution. Compromised administrators, malicious SQLite files exploiting the database engine, rollback of all files together, semantic deception and tools outside the gateway are beyond this model. Never grant authority from text alone.

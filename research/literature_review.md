@@ -1,0 +1,8 @@
+# Prior work and interpretation
+Primary arXiv abstracts checked on 19 December 2026. These preprints inform the framing. No third-party study code, data, text passages or figures were imported. Paper links are for reading. No redistribution rights for companion artifacts were assumed.
+
+- Ciyan Ouyang and Rui Hou, [MemLineage](https://arxiv.org/abs/2605.14421), May 2026. The authors describe signed entries, a Merkle history and weighted lineage used in decisions about sensitive actions. PALIMPSEST uses one workspace signing key and conservatively records every declared context input. The overlap rules out a broad originality claim for combining provenance and enforcement.
+- Xuanze Chen et al., [MemSecBench](https://arxiv.org/abs/2607.27080), July 2026. Their lifecycle evaluation spans 310 cases and multiple agent, memory and model configurations. This project tests recovery transactions and checkpoint rollback on one backend. Its narrow fixtures cannot establish comparative agent behavior.
+- Jifeng Gao et al., [MemPoison](https://arxiv.org/abs/2607.14651), July 2026. The preprint describes direct, compositional and dormant corruption across a large labeled dataset. Here those categories become explicit token and context rules. The categories are useful for regression testing, with no claim to reproduce model-level detection.
+
+The practical question addressed here is whether a small, offline implementation can preserve version-specific evidence during scoped recovery and detect stale SQLite state using a separately retained anchor. The evaluation covers this implementation only. It does not determine whether that combination is unique.
